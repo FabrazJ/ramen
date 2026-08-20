@@ -22,30 +22,46 @@
             background: #ffffff;
             border: 3px dashed #ff9a9e;
             border-radius: 30px;
-            padding: 45px 30px;
+            padding: 40px;
             text-align: center;
             max-width: 380px;
+            width: 90%;
             box-shadow: 0 15px 35px rgba(255, 154, 158, 0.3);
             position: relative;
+            box-sizing: border-box;
+            min-height: 300px;
         }
-        .icon-main { font-size: 65px; color: #ff6b81; margin-bottom: 10px; }
+        .icon-main { font-size: 60px; color: #ff6b81; margin-bottom: 15px; }
         h1 { color: #ff6b81; font-size: 22px; margin-bottom: 10px; }
         p { color: #777; font-size: 15px; margin-bottom: 20px; }
-        input {
-            width: 80%;
-            padding: 10px;
-            border: 2px solid #ff9a9e;
-            border-radius: 15px;
-            margin-bottom: 20px;
+        input { width: 85%; padding: 12px; border: 2px solid #ff9a9e; border-radius: 15px; margin-bottom: 20px; text-align: center; font-family: 'Quicksand', sans-serif; outline: none; }
+        .btn-container { display: flex; gap: 15px; justify-content: center; align-items: center; position: relative; width: 100%; min-height: 60px; }
+        .btn { background-color: #ff6b81; color: white; border: none; padding: 10px 25px; border-radius: 50px; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 700; transition: 0.3s; z-index: 2; }
+        .btn:hover { background-color: #ff4757; transform: scale(1.05); }
+        .btn-no { background-color: #f1f2f6; color: #a4b0be; position: absolute; z-index: 10; cursor: pointer; border: none; padding: 10px 20px; border-radius: 50px; font-weight: 700; }
+        
+        /* Popup Estilo Ramen */
+        .ramen-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #fff;
+            border: 5px solid #ff6b81;
+            padding: 30px;
+            border-radius: 20px;
             text-align: center;
-            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            width: 80%;
+            max-width: 300px;
         }
-        .btn-container { display: flex; gap: 10px; justify-content: center; min-height: 50px; }
-        .btn { background-color: #ff6b81; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 700; transition: 0.3s; }
-        .btn-no { background-color: #f1f2f6; color: #a4b0be; }
+        .ramen-popup.active { transform: translate(-50%, -50%) scale(1); }
     </style>
 </head>
 <body>
+
     <div class="card" id="card">
         <div id="pantallaNombre">
             <div class="icon-main"><i class="fa-solid fa-gift"></i></div>
@@ -57,23 +73,30 @@
         </div>
     </div>
 
+    <!-- Popup Final -->
+    <div class="ramen-popup" id="ramenPopup">
+        <div class="icon-main" style="font-size: 50px;"><i class="fa-solid fa-car-side"></i></div>
+        <h1 id="tituloFinal">¡Trato hecho!</h1>
+        <p id="textoFinal">Prepárate para el mejor ramen este viernes a las 6:00 PM.</p>
+        <button class="btn" onclick="location.reload()">¡Genial! 🍜</button>
+    </div>
+
     <script>
         let nombreUsuario = "";
+        const frasesNo = ["Mmm no...", "¿Segur@?", "Piénsalo bien...", "¡Imposible!", "Prueba el otro botón", "Nel pastel"];
+        let contadorNo = 0;
 
         function mostrarInvitacion() {
             nombreUsuario = document.getElementById('nombreInput').value;
-            if (nombreUsuario.trim() === "") {
-                alert("¡Por favor escribe tu nombre primero! 😊");
-                return;
-            }
+            if (nombreUsuario.trim() === "") { alert("¡Escribe tu nombre primero! 😊"); return; }
 
             document.getElementById('card').innerHTML = `
                 <div class="icon-main"><i class="fa-solid fa-bowl-food"></i></div>
                 <h1>¡Hola ${nombreUsuario}!</h1>
-                <p>Se me antojó muchísimo ir por un ramen calientito y pensé que tú serías la mejor compañía este viernes. ¿Te anotas?</p>
-                <div class="btn-container">
+                <p>Se me antojó un ramen calientito y pensé que tú serías la mejor compañía este viernes. ¿Te anotas?</p>
+                <div class="btn-container" id="btnContainer">
                     <button class="btn" onclick="responderSi()"><i class="fa-solid fa-check"></i> ¡Sii!</button>
-                    <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()" onclick="responderNo()"><i class="fa-solid fa-xmark"></i> Mmm no...</button>
+                    <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()" ontouchstart="moverBoton()" onclick="responderNo()"><i class="fa-solid fa-xmark"></i> Mmm no...</button>
                 </div>
             `;
         }
@@ -82,27 +105,25 @@
             fetch("https://formspree.io/f/xrpzrryn", {
                 method: "POST",
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ mensaje: "¡Aceptó! La persona que dijo SÍ es: " + nombreUsuario })
+                body: JSON.stringify({ mensaje: "¡Aceptó! Persona: " + nombreUsuario })
             });
 
-            document.getElementById('card').innerHTML = `
-                <div class="icon-main"><i class="fa-solid fa-car-side"></i></div>
-                <h1>¡Trato hecho, ${nombreUsuario}!</h1>
-                <p>Perfecto, te voy a pasar recogiendo el viernes a las 6:00 PM. ¡Prepárate para el mejor ramen!</p>
-            `;
+            document.getElementById('card').style.display = 'none';
+            document.getElementById('tituloFinal').innerText = "¡Trato hecho, " + nombreUsuario + "!";
+            document.getElementById('ramenPopup').classList.add('active');
         }
 
         function moverBoton() {
             const btnNo = document.getElementById('btnNo');
-            btnNo.style.position = 'absolute';
-            btnNo.style.left = (Math.random() * 200) + 'px';
-            btnNo.style.top = (Math.random() * 250) + 'px';
+            const card = document.getElementById('card');
+            const maxX = card.clientWidth - 100;
+            const maxY = card.clientHeight - 50;
+            btnNo.style.transform = `translate(${Math.random() * maxX - maxX/2}px, ${Math.random() * maxY - maxY/2}px)`;
+            contadorNo = (contadorNo + 1) % frasesNo.length;
+            btnNo.innerHTML = `<i class="fa-solid fa-xmark"></i> ${frasesNo[contadorNo]}`;
         }
 
-        function responderNo() {
-            alert("Mala respuesta... ¡No acepto un no por respuesta!");
-            moverBoton();
-        }
+        function responderNo() { moverBoton(); }
     </script>
 </body>
 </html>
