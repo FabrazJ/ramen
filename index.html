@@ -28,8 +28,7 @@
             box-shadow: 0 15px 35px rgba(255, 154, 158, 0.3);
             position: relative;
         }
-        .icon-main { font-size: 65px; color: #ff6b81; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .icon-main { font-size: 65px; color: #ff6b81; margin-bottom: 10px; }
         h1 { color: #ff6b81; font-size: 22px; margin-bottom: 10px; }
         p { color: #777; font-size: 15px; margin-bottom: 20px; }
         input {
@@ -42,41 +41,53 @@
             font-family: 'Quicksand', sans-serif;
         }
         .btn-container { display: flex; gap: 10px; justify-content: center; min-height: 50px; }
-        .btn { background-color: #ff6b81; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 700; }
+        .btn { background-color: #ff6b81; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 700; transition: 0.3s; }
         .btn-no { background-color: #f1f2f6; color: #a4b0be; }
     </style>
 </head>
 <body>
     <div class="card" id="card">
-        <div class="icon-main"><i class="fa-solid fa-bowl-food"></i></div>
-        <h1>¡Hola! Michifu tiene una invitación que hacerte...</h1>
-        <p>¿Cómo te llamas? Pon tu nombre aquí abajito para confirmar nuestra cita de Ramen:</p>
-        <input type="text" id="nombreInput" placeholder="Tu nombre aquí...">
-        
-        <div class="btn-container" id="btnContainer">
-            <button class="btn" onclick="responderSi()"><i class="fa-solid fa-check"></i> ¡Sii!</button>
-            <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()" onclick="responderNo()"><i class="fa-solid fa-xmark"></i> Mmm no...</button>
+        <div id="pantallaNombre">
+            <div class="icon-main"><i class="fa-solid fa-gift"></i></div>
+            <h1>¡Bienvenid@!</h1>
+            <p>Michifu tiene una invitación especial que te espera. ¿Cómo te llamas?</p>
+            <input type="text" id="nombreInput" placeholder="Tu nombre aquí...">
+            <br>
+            <button class="btn" onclick="mostrarInvitacion()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 
     <script>
-        function responderSi() {
-            const nombre = document.getElementById('nombreInput').value;
-            if (nombre.trim() === "") {
+        let nombreUsuario = "";
+
+        function mostrarInvitacion() {
+            nombreUsuario = document.getElementById('nombreInput').value;
+            if (nombreUsuario.trim() === "") {
                 alert("¡Por favor escribe tu nombre primero! 😊");
                 return;
             }
 
-            // Envío con el nombre de la persona
+            document.getElementById('card').innerHTML = `
+                <div class="icon-main"><i class="fa-solid fa-bowl-food"></i></div>
+                <h1>¡Hola ${nombreUsuario}!</h1>
+                <p>Se me antojó muchísimo ir por un ramen calientito y pensé que tú serías la mejor compañía este viernes. ¿Te anotas?</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="responderSi()"><i class="fa-solid fa-check"></i> ¡Sii!</button>
+                    <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()" onclick="responderNo()"><i class="fa-solid fa-xmark"></i> Mmm no...</button>
+                </div>
+            `;
+        }
+
+        function responderSi() {
             fetch("https://formspree.io/f/xrpzrryn", {
                 method: "POST",
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ mensaje: "¡Aceptó! La persona que dijo SÍ es: " + nombre })
+                body: JSON.stringify({ mensaje: "¡Aceptó! La persona que dijo SÍ es: " + nombreUsuario })
             });
 
             document.getElementById('card').innerHTML = `
                 <div class="icon-main"><i class="fa-solid fa-car-side"></i></div>
-                <h1>¡Trato hecho, ${nombre}!</h1>
+                <h1>¡Trato hecho, ${nombreUsuario}!</h1>
                 <p>Perfecto, te voy a pasar recogiendo el viernes a las 6:00 PM. ¡Prepárate para el mejor ramen!</p>
             `;
         }
@@ -85,7 +96,7 @@
             const btnNo = document.getElementById('btnNo');
             btnNo.style.position = 'absolute';
             btnNo.style.left = (Math.random() * 200) + 'px';
-            btnNo.style.top = (Math.random() * 200) + 'px';
+            btnNo.style.top = (Math.random() * 250) + 'px';
         }
 
         function responderNo() {
