@@ -7,88 +7,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { 
-            background: linear-gradient(135deg, #2d3436 0%, #000000 100%); 
-            font-family: 'Quicksand', sans-serif; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-            margin: 0; 
-            color: #fff; 
-            overflow: hidden;
-        }
-        .card { 
-            background: #1e1e1e; 
-            border: 2px solid #ff4757; 
-            border-radius: 25px; 
-            padding: 35px 25px; 
-            text-align: center; 
-            max-width: 360px; 
-            width: 90%; 
-            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.4); 
-            position: relative;
-            box-sizing: border-box;
-            min-height: 320px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .icon-main { font-size: 50px; color: #ff4757; margin-bottom: 15px; animation: bounce 2s infinite; }
-        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-8px);} 60% {transform: translateY(-4px);} }
-        
+        body { background: linear-gradient(135deg, #2d3436 0%, #000000 100%); font-family: 'Quicksand', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #fff; overflow: hidden; }
+        .card { background: #1e1e1e; border: 2px solid #ff4757; border-radius: 25px; padding: 35px 25px; text-align: center; max-width: 380px; width: 90%; box-shadow: 0 15px 35px rgba(255, 71, 87, 0.4); position: relative; }
+        .icon-main { font-size: 50px; color: #ff4757; margin-bottom: 15px; }
         h1 { font-size: 20px; margin-bottom: 10px; color: #ff4757; }
-        p { font-size: 14px; margin-bottom: 20px; color: #b2bec3; line-height: 1.4; }
-        
-        input { 
-            width: 85%; 
-            padding: 12px; 
-            border: 1px solid #444; 
-            background: #2a2a2a; 
-            color: white; 
-            border-radius: 12px; 
-            margin-bottom: 20px; 
-            text-align: center; 
-            outline: none; 
-            font-family: 'Quicksand', sans-serif;
-            font-size: 15px;
-            transition: border-color 0.3s;
-        }
-        input:focus { border-color: #ff4757; }
-        
-        .btn-container {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            width: 100%;
-            min-height: 55px;
-        }
-        .btn { 
-            background-color: #ff4757; 
-            color: white; 
-            border: none; 
-            padding: 12px 24px; 
-            border-radius: 50px; 
-            cursor: pointer; 
-            font-weight: 700; 
-            font-family: 'Quicksand', sans-serif;
-            transition: 0.3s; 
-            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
-            z-index: 2;
-        }
+        p { font-size: 14px; margin-bottom: 20px; color: #b2bec3; }
+        input { width: 85%; padding: 12px; border: 1px solid #444; background: #2a2a2a; color: white; border-radius: 12px; margin-bottom: 20px; text-align: center; outline: none; }
+        .btn-container { display: flex; gap: 15px; justify-content: center; align-items: center; position: relative; height: 60px; }
+        .btn { background-color: #ff4757; color: white; border: none; padding: 10px 25px; border-radius: 50px; cursor: pointer; font-weight: 700; transition: 0.3s; z-index: 2; }
         .btn:hover { background-color: #ff6b81; transform: scale(1.05); }
-        .btn-no { 
-            background-color: #333; 
-            color: #a4b0be; 
-            position: absolute; 
-            z-index: 10;
-            box-shadow: none;
-            transition: all 0.15s ease-out;
-        }
-        .btn-no:hover { background-color: #444; color: #fff; }
+        .btn-no { background-color: #333; color: #a4b0be; position: absolute; z-index: 10; transition: all 0.15s ease; }
     </style>
 </head>
 <body>
@@ -97,74 +25,48 @@
         <div id="pantalla">
             <div class="icon-main"><i class="fa-solid fa-user-secret"></i></div>
             <h1>A ver, ¿quién anda por ahí?</h1>
-            <p>Pon tu nombre para ver la sorpresa:</p>
+            <p>Pon tu nombre para ver la invitación:</p>
             <input type="text" id="nombreInput" placeholder="Tu nombre...">
-            <button class="btn" onclick="pasoDos()">Continuar <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn" onclick="pasoDos()">Continuar</button>
         </div>
     </div>
 
     <script>
         let nombre = "";
-        const frasesNo = [
-            "Paso",
-            "¿Segur@?",
-            "Ni lo intentes",
-            "Error 404",
-            "Piénsalo bien",
-            "Nel pastel",
-            "¡Imposible!"
-        ];
-        let contadorNo = 0;
         
         function pasoDos() {
             nombre = document.getElementById('nombreInput').value.trim();
-            if (!nombre) {
-                alert("¡Eh! Pon un nombre, no seas así.");
-                return;
-            }
-            
+            if (!nombre) return alert("¡Pon un nombre, no seas así!");
             document.getElementById('card').innerHTML = `
                 <div class="icon-main"><i class="fa-solid fa-bowl-food"></i></div>
-                <h1>Oye ${nombre}, ¿ramen el viernes?</h1>
-                <p>Paso viéndote a las 6:00 PM. Si tienes algún plan o quieres cuadrar otra hora, escríbelo aquí:</p>
-                <input type="text" id="comentarioInput" placeholder="Ej: Salgo a las 6:30 / ¡Jalo libre!">
+                <h1>¡Hola ${nombre}!</h1>
+                <p>Tengo una invitación: <b>Viernes a las 6:00 PM</b>. Si tienes algo que hacer, escríbelo abajo para cuadrar:</p>
+                <input type="text" id="comentarioInput" placeholder="¿Tienes algún plan?">
                 <div class="btn-container" id="btnContainer">
-                    <button class="btn" onclick="enviar()"><i class="fa-solid fa-check"></i> ¡Jalo!</button>
+                    <button class="btn" onclick="enviar()">¡Jalo!</button>
                     <button class="btn btn-no" id="btnNo" onmouseover="mover()" ontouchstart="mover()" onclick="mover()">Paso</button>
                 </div>
             `;
         }
 
         function enviar() {
-            const comentario = document.getElementById('comentarioInput').value.trim() || "Todo bien, paso a las 6.";
-            
+            const comentario = document.getElementById('comentarioInput').value.trim() || "No tengo planes, paso a las 6.";
             fetch("https://formspree.io/f/xrpzrryn", {
                 method: "POST",
                 headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ mensaje: "Persona: " + nombre + " | Comentario/Hora: " + comentario })
+                body: JSON.stringify({ mensaje: "Persona: " + nombre + " | Plan/Hora: " + comentario })
             });
-
-            document.getElementById('card').innerHTML = `
-                <div class="icon-main" style="color: #2ecc71;"><i class="fa-solid fa-circle-check"></i></div>
-                <h1>¡Trato hecho, ${nombre}!</h1>
-                <p>Viernes 6:00 PM (o a la hora que cuadraron). ¡Prepárate que no acepto cancelaciones! Nos vemos. 🍜🔥</p>
-            `;
+            document.getElementById('card').innerHTML = "<h1>¡Ya está!</h1><p>Viernes 6:00 PM (o cuando dijiste). No me hagas quedar mal. ¡Nos vemos!</p>";
         }
 
         function mover() {
             const b = document.getElementById('btnNo');
-            const card = document.getElementById('card');
-            
-            const maxX = card.clientWidth - 100;
-            const maxY = card.clientHeight - 80;
-            
-            const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
-            const randomY = Math.floor(Math.random() * maxY) - (maxY / 2);
-
-            b.style.transform = `translate(${randomX}px, ${randomY}px)`;
-            
-            contadorNo = (contadorNo + 1) % frasesNo.length;
-            b.innerText = frasesNo[contadorNo];
+            const container = document.getElementById('btnContainer');
+            // Mover el botón dentro del contenedor de forma aleatoria
+            const x = Math.random() * 150 - 75;
+            const y = Math.random() * 50 - 25;
+            b.style.transform = `translate(${x}px, ${y}px)`;
+            b.innerText = "¡Casi!";
         }
     </script>
 </body>
